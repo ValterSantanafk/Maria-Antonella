@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite - Maria Antonella</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #fff8dc;
+}
+
+/* Tela inicial (envelope) */
+#inicio {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #ffe066;
+}
+
+.envelope {
+    font-size: 80px;
+    cursor: pointer;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+/* Conteúdo */
+#conteudo {
+    display: none;
+    padding: 20px;
+}
+
+.menu {
+    margin: 20px 0;
+}
+
+.menu button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #ffcc00;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Seções */
+.section {
+    display: none;
+    margin-top: 20px;
+}
+
+.voltar {
+    margin-top: 20px;
+    display: block;
+    color: blue;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- INÍCIO -->
+<div id="inicio">
+    <div class="envelope" onclick="abrirConvite()">✉️</div>
+    <h1>Convite</h1>
+    <p>Clique no envelope para abrir o convite!</p>
+</div>
+
+<!-- CONTEÚDO -->
+<div id="conteudo">
+
+    <h2>Maria Antonella</h2>
+
+    <p><strong>02 de Maio de 2026</strong></p>
+
+    <p>Clique nos ícones para visualizar as informações</p>
+
+    <div class="menu">
+        <button onclick="mostrar('localizacao')">📍 Localização</button>
+        <button onclick="mostrar('presentes')">🎁 Sugestões de Presentes</button>
+        <button onclick="mostrar('confirmar')">✅ Confirmar Presença</button>
+    </div>
+
+    <!-- LOCALIZAÇÃO -->
+    <div id="localizacao" class="section">
+        <h3>Localização</h3>
+        <p>Clube de Cido - Gameleira</p>
+        <p>Às 12:00 Horas</p>
+        <span class="voltar" onclick="voltar()">Clique no meu nome para voltar ao início</span>
+    </div>
+
+    <!-- PRESENTES -->
+    <div id="presentes" class="section">
+        <h3>Sugestões de Presentes</h3>
+        <p>Roupas Tamanho 2</p>
+        <p>Calçados nº 22</p>
+        <p>Brinquedos</p>
+        <span class="voltar" onclick="voltar()">Clique no meu nome para voltar ao início</span>
+    </div>
+
+    <!-- CONFIRMAR -->
+    <div id="confirmar" class="section">
+        <h3>Confirmar Presença</h3>
+        <a href="https://wa.link/2mg2ow" target="_blank">
+            Confirmar pelo WhatsApp
+        </a>
+        <span class="voltar" onclick="voltar()">Clique no meu nome para voltar ao início</span>
+    </div>
+
+</div>
+
+<script>
+function abrirConvite() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+}
+
+function mostrar(secao) {
+    let sections = document.querySelectorAll(".section");
+    sections.forEach(s => s.style.display = "none");
+
+    document.getElementById(secao).style.display = "block";
+}
+
+function voltar() {
+    let sections = document.querySelectorAll(".section");
+    sections.forEach(s => s.style.display = "none");
+}
+</script>
+
+</body>
+</html>
