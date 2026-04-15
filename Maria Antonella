@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maria Anthonella • Minha Segunda Volta ao Sol 🌞</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap');
+        
+        :root {
+            --gold: #d4af77;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tail-container * {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Great Vibes', cursive;
+        }
+        
+        .header-gold {
+            color: #d4af77;
+            text-shadow: 
+                0 0 10px rgba(212, 175, 119, 0.6),
+                3px 3px 0 #8b5e2b,
+                -1px -1px 0 #8b5e2b;
+        }
+        
+        /* Animação do sol brilhando */
+        @keyframes sunGlow {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 15px #ffeb3b); }
+            50% { filter: brightness(1.3) drop-shadow(0 0 25px #ffeb3b); }
+        }
+        
+        .sun-glow {
+            animation: sunGlow 3s ease-in-out infinite;
+        }
+        
+        /* Animação do envelope abrindo */
+        @keyframes openEnvelope {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(8deg); }
+            100% { transform: scale(0.9) rotate(-8deg); }
+        }
+        
+        .envelope-open {
+            animation: openEnvelope 800ms ease-in-out forwards;
+        }
+        
+        /* Flutuando suave dos elementos */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Página de transição suave */
+        .page {
+            transition: all 600ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-frame {
+            max-width: 420px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #fff0f5 0%, #fffaf0 100%);
+            border: 12px solid #fff;
+            border-radius: 48px;
+            box-shadow: 
+                0 25px 50px -12px rgb(0 0 0 / 0.25),
+                0 0 0 10px #f5e8d3 inset;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .rainbow-header {
+            background: linear-gradient(90deg, 
+                #ff9a9e 0%, #fad0c4 20%, 
+                #a1c4fd 40%, #c2e9fb 60%, 
+                #a8ede7 80%, #ff9a9e 100%);
+            background-size: 300% 100%;
+            animation: rainbowMove 8s linear infinite;
+        }
+    </style>
+</head>
+<body class="tail-container bg-[#fff0f5] min-h-screen flex items-center justify-center p-4">
+    <div class="mobile-frame w-full shadow-2xl">
+        
+        <!-- ==================== PÁGINA 1 - ENVELOPE ==================== -->
+        <div id="page-1" class="page min-h-[640px] flex flex-col">
+            <!-- Header comum -->
+            <div class="pt-8 pb-4 px-6 text-center">
+                <!-- SVG do Sol + Arco-íris (fiel ao PDF) -->
+                <svg id="header-svg" width="280" height="140" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto">
+                    <!-- Arco-íris -->
+                    <path d="M40 110 Q80 45 140 45 Q200 45 240 110" stroke="#ff9a9e" stroke-width="22" stroke-linecap="round"/>
+                    <path d="M35 115 Q80 52 140 52 Q200 52 245 115" stroke="#fad0c4" stroke-width="22" stroke-linecap="round"/>
+                    <path d="M30 120 Q80 59 140 59 Q200 59 250 120" stroke="#a1c4fd" stroke-width="22" stroke-linecap="round"/>
+                    <path d="M25 125 Q80 66 140 66 Q200 66 255 125" stroke="#c2e9fb" stroke-width="22" stroke-linecap="round"/>
+                    <path d="M20 130 Q80 73 140 73 Q200 73 260 130" stroke="#a8ede7" stroke-width="22" stroke-linecap="round"/>
+                    
+                    <!-- Nuvens -->
+                    <ellipse cx="75" cy="78" rx="22" ry="12" fill="#fff" opacity="0.9"/>
+                    <ellipse cx="55" cy="82" rx="14" ry="10" fill="#fff" opacity="0.9"/>
+                    <ellipse cx="95" cy="82" rx="14" ry="10" fill="#fff" opacity="0.9"/>
+                    <ellipse cx="205" cy="78" rx="22" ry="12" fill="#fff" opacity="0.9"/>
+                    <ellipse cx="185" cy="82" rx="14" ry="10" fill="#fff" opacity="0.9"/>
+                    <ellipse cx="225" cy="82" rx="14" ry="10" fill="#fff" opacity="0.9"/>
+                    
+                    <!-- Sol -->
+                    <circle cx="140" cy="75" r="38" fill="#ffeb3b" class="sun-glow"/>
+                    <!-- Raios do sol -->
+                    <g>
+                        <line x1="140" y1="28" x2="140" y2="10" stroke="#ffeb3b" stroke-width="9" stroke-linecap="round"/>
+                        <line x1="175" y1="35" x2="190" y2="20" stroke="#ffeb3b" stroke-width="9" stroke-linecap="round"/>
+                        <line x1="105" y1="35" x2="90" y2="20" stroke="#ffeb3b" stroke-width="9" stroke-linecap="round"/>
+                        <line x1="175" y1="115" x2="190" y2="130" stroke="#ffeb3b" stroke-width="9" stroke-linecap="round"/>
+                        <line x1="105" y1="115" x2="90" y2="130" stroke="#ffeb3b" stroke-width="9" stroke-linecap="round"/>
+                        <line x1="102" y1="52" x2="78" y2="45" stroke="#ffeb3b" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="178" y1="52" x2="202" y2="45" stroke="#ffeb3b" stroke-width="8" stroke-linecap="round"/>
+                    </g>
+                    <!-- Olhos -->
+                    <ellipse cx="120" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                    <ellipse cx="160" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                    <circle cx="120" cy="66" r="2" fill="#fff"/>
+                    <circle cx="160" cy="66" r="2" fill="#fff"/>
+                    <!-- Boca sorridente -->
+                    <path d="M123 85 Q140 95 157 85" stroke="#2c3e50" stroke-width="5" stroke-linecap="round" fill="none"/>
+                </svg>
+                
+                <!-- Nome -->
+                <h1 class="title-font text-5xl header-gold mt-4 tracking-[-2px]">MARIA ANTHONELLA</h1>
+                
+                <!-- Faixa -->
+                <div class="mt-3 flex items-center justify-center gap-3">
+                    <div class="flex-1 h-px bg-gradient-to-r from-transparent via-[#d4af77] to-transparent"></div>
+                    <div class="flex items-center gap-1 text-[#d4af77] text-xl">
+                        <span class="text-3xl">☀️</span>
+                        <span class="text-3xl">🌈</span>
+                        <span class="text-3xl">☀️</span>
+                    </div>
+                    <div class="flex-1 h-px bg-gradient-to-l from-transparent via-[#d4af77] to-transparent"></div>
+                </div>
+                
+                <p class="text-[#d4af77] text-2xl font-medium mt-1">Minha Segunda Volta ao Sol</p>
+                
+                <div class="flex justify-center items-center gap-4 mt-4">
+                    <div class="text-6xl">2</div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-[#e8b3d0] text-3xl">🌸</span>
+                        <span class="text-[#e8b3d0] text-3xl">🌼</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Envelope central -->
+            <div onclick="openEnvelope()" id="envelope" class="mx-auto mt-6 cursor-pointer relative w-72 h-44 bg-[#f5e8d3] rounded-2xl border-8 border-[#d4af77] shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95">
+                <!-- Selo de cera -->
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-14 h-14 bg-gradient-to-br from-[#d4af77] to-[#b38b4f] rounded-full flex items-center justify-center shadow-inner">
+                    <div class="text-white text-3xl">🌞</div>
+                </div>
+                
+                <!-- Flap do envelope -->
+                <div id="flap" class="absolute top-0 left-0 right-0 h-1/2 bg-[#e8d9c0] rounded-t-2xl flex items-center justify-center origin-top">
+                    <span class="text-[#b38b4f] text-4xl rotate-12">✉️</span>
+                </div>
+                
+                <!-- Texto dentro do envelope (aparece depois) -->
+                <div id="envelope-inside" class="hidden text-center text-[#8b5e2b] font-medium text-lg leading-tight px-8">
+                    Clique para abrir<br>o convite!
+                </div>
+                
+                <!-- Texto abaixo do envelope -->
+                <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[#d4af77] text-sm font-medium flex items-center gap-2">
+                    <span class="text-2xl">👇</span>
+                    Clique no envelope para abrir o convite!
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== PÁGINA 2 - CONVITE PRINCIPAL ==================== -->
+        <div id="page-2" class="page min-h-[640px] flex flex-col hidden">
+            <div class="pt-8 px-6 text-center">
+                <!-- Mesmo header SVG -->
+                <div class="flex justify-center">
+                    <svg width="260" height="130" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto scale-90">
+                        <!-- Mesmo SVG do header (reduzido) -->
+                        <path d="M40 110 Q80 45 140 45 Q200 45 240 110" stroke="#ff9a9e" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M35 115 Q80 52 140 52 Q200 52 245 115" stroke="#fad0c4" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M30 120 Q80 59 140 59 Q200 59 250 120" stroke="#a1c4fd" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M25 125 Q80 66 140 66 Q200 66 255 125" stroke="#c2e9fb" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M20 130 Q80 73 140 73 Q200 73 260 130" stroke="#a8ede7" stroke-width="22" stroke-linecap="round"/>
+                        <circle cx="140" cy="75" r="38" fill="#ffeb3b" class="sun-glow"/>
+                        <ellipse cx="120" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                        <ellipse cx="160" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                        <circle cx="120" cy="66" r="2" fill="#fff"/>
+                        <circle cx="160" cy="66" r="2" fill="#fff"/>
+                        <path d="M123 85 Q140 95 157 85" stroke="#2c3e50" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                
+                <h1 class="title-font text-5xl header-gold">MARIA ANTHONELLA</h1>
+                <p class="text-[#d4af77] text-2xl font-medium">Minha Segunda Volta ao Sol</p>
+                <div class="mt-4 text-6xl text-[#d4af77]">2</div>
+                
+                <!-- Data -->
+                <div class="mt-8 mx-6 bg-white/70 backdrop-blur rounded-3xl py-4 px-8 border border-[#d4af77]/30 text-center">
+                    <p class="text-[#8b5e2b] text-2xl font-medium">02 de Maio de 2026</p>
+                </div>
+                
+                <!-- Ícones interativos -->
+                <div class="mt-10 grid grid-cols-3 gap-6 px-6">
+                    <!-- Localização -->
+                    <div onclick="showPage(3)" class="flex flex-col items-center cursor-pointer active:scale-95">
+                        <div class="w-14 h-14 bg-[#d4af77] rounded-2xl flex items-center justify-center text-4xl mb-2 shadow-inner">📍</div>
+                        <p class="text-[#8b5e2b] text-sm font-medium">Localização</p>
+                    </div>
+                    
+                    <!-- Sugestões de presentes -->
+                    <div onclick="showPage(4)" class="flex flex-col items-center cursor-pointer active:scale-95">
+                        <div class="w-14 h-14 bg-[#d4af77] rounded-2xl flex items-center justify-center text-4xl mb-2 shadow-inner">🎁</div>
+                        <p class="text-[#8b5e2b] text-sm font-medium">Sugestões de<br>Presentes</p>
+                    </div>
+                    
+                    <!-- Confirmar presença -->
+                    <div onclick="confirmPresence()" class="flex flex-col items-center cursor-pointer active:scale-95">
+                        <div class="w-14 h-14 bg-[#d4af77] rounded-2xl flex items-center justify-center text-4xl mb-2 shadow-inner">✅</div>
+                        <p class="text-[#8b5e2b] text-sm font-medium">Confirmar<br>Presença</p>
+                    </div>
+                </div>
+                
+                <p class="text-[#d4af77] text-xs mt-8 opacity-75">Clique nos ícones para visualizar as informações</p>
+            </div>
+            
+            <!-- Botão voltar ao início -->
+            <div onclick="backToStart()" class="mt-auto mb-6 text-[#d4af77] text-sm flex items-center justify-center gap-1 cursor-pointer">
+                <span>←</span> Voltar ao início
+            </div>
+        </div>
+        
+        <!-- ==================== PÁGINA 3 - LOCALIZAÇÃO ==================== -->
+        <div id="page-3" class="page min-h-[640px] flex flex-col hidden bg-gradient-to-b from-[#fffaf0] to-[#fff0f5]">
+            <div class="pt-8 px-6 text-center">
+                <div class="flex justify-center">
+                    <svg width="260" height="130" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto scale-90">
+                        <!-- SVG header reduzido novamente -->
+                        <path d="M40 110 Q80 45 140 45 Q200 45 240 110" stroke="#ff9a9e" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M35 115 Q80 52 140 52 Q200 52 245 115" stroke="#fad0c4" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M30 120 Q80 59 140 59 Q200 59 250 120" stroke="#a1c4fd" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M25 125 Q80 66 140 66 Q200 66 255 125" stroke="#c2e9fb" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M20 130 Q80 73 140 73 Q200 73 260 130" stroke="#a8ede7" stroke-width="22" stroke-linecap="round"/>
+                        <circle cx="140" cy="75" r="38" fill="#ffeb3b" class="sun-glow"/>
+                        <ellipse cx="120" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                        <ellipse cx="160" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                        <circle cx="120" cy="66" r="2" fill="#fff"/>
+                        <circle cx="160" cy="66" r="2" fill="#fff"/>
+                        <path d="M123 85 Q140 95 157 85" stroke="#2c3e50" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                
+                <h1 class="title-font text-5xl header-gold">MARIA ANTHONELLA</h1>
+                <p class="text-[#d4af77]">Minha Segunda Volta ao Sol • 2</p>
+                
+                <div class="mt-10 text-center">
+                    <div class="text-5xl mb-4">📍</div>
+                    <p class="text-2xl font-medium text-[#8b5e2b]">Localização</p>
+                    <div class="mt-6 bg-white/70 rounded-3xl py-6 px-8 mx-4">
+                        <p class="text-[#8b5e2b] text-xl">Clube de Cido - Gameleira</p>
+                        <p class="text-[#d4af77] mt-2">Às 12:00 Horas</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div onclick="showPage(2)" class="mt-auto mb-8 mx-auto flex items-center justify-center text-[#d4af77] text-sm font-medium gap-2 cursor-pointer">
+                ← Voltar ao convite
+            </div>
+        </div>
+        
+        <!-- ==================== PÁGINA 4 - SUGESTÕES DE PRESENTES ==================== -->
+        <div id="page-4" class="page min-h-[640px] flex flex-col hidden bg-gradient-to-b from-[#fffaf0] to-[#fff0f5]">
+            <div class="pt-8 px-6 text-center">
+                <div class="flex justify-center">
+                    <svg width="260" height="130" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto scale-90">
+                        <!-- SVG header -->
+                        <path d="M40 110 Q80 45 140 45 Q200 45 240 110" stroke="#ff9a9e" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M35 115 Q80 52 140 52 Q200 52 245 115" stroke="#fad0c4" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M30 120 Q80 59 140 59 Q200 59 250 120" stroke="#a1c4fd" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M25 125 Q80 66 140 66 Q200 66 255 125" stroke="#c2e9fb" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M20 130 Q80 73 140 73 Q200 73 260 130" stroke="#a8ede7" stroke-width="22" stroke-linecap="round"/>
+                        <circle cx="140" cy="75" r="38" fill="#ffeb3b" class="sun-glow"/>
+                        <ellipse cx="120" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                        <ellipse cx="160" cy="68" rx="6" ry="9" fill="#2c3e50"/>
+                        <circle cx="120" cy="66" r="2" fill="#fff"/>
+                        <circle cx="160" cy="66" r="2" fill="#fff"/>
+                        <path d="M123 85 Q140 95 157 85" stroke="#2c3e50" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                
+                <h1 class="title-font text-5xl header-gold">MARIA ANTHONELLA</h1>
+                <p class="text-[#d4af77]">Minha Segunda Volta ao Sol • 2</p>
+                
+                <div class="mt-10">
+                    <p class="text-2xl font-medium text-[#8b5e2b] mb-6">Sugestões de Presentes</p>
+                    
+                    <div class="space-y-4 px-4">
+                        <!-- Item 1 -->
+                        <div class="flex items-center bg-white/70 rounded-3xl px-5 py-4">
+                            <div class="text-5xl mr-4">👗</div>
+                            <div class="flex-1">
+                                <p class="text-[#8b5e2b] font-medium">Roupas Tamanho 2</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="flex items-center bg-white/70 rounded-3xl px-5 py-4">
+                            <div class="text-5xl mr-4">👟</div>
+                            <div class="flex-1">
+                                <p class="text-[#8b5e2b] font-medium">Calçados nº 22</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 3 -->
+                        <div class="flex items-center bg-white/70 rounded-3xl px-5 py-4">
+                            <div class="text-5xl mr-4">🧸</div>
+                            <div class="flex-1">
+                                <p class="text-[#8b5e2b] font-medium">Brinquedos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div onclick="showPage(2)" class="mt-auto mb-8 mx-auto flex items-center justify-center text-[#d4af77] text-sm font-medium gap-2 cursor-pointer">
+                ← Voltar ao convite
+ 
